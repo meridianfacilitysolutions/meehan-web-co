@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="night">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -33,19 +33,22 @@
     </nav>
   </header>
 
+  <div class="page-scroll">
   <main id="main">
     <section id="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="kicker">Your Google listing</p>
-          <h1 id="hero-title">Is your Google listing sending <span class="accent">customers away?</span></h1>
-          <hr class="gold-rule">
+          <h1 id="hero-title" class="hero-title">Is your Google listing sending <span class="accent"><span class="underline-draw">customers away</span>?</span></h1>
           <p class="subline">Wrong hours. Dead links. Missed visits.</p>
           <p class="support">If the listing is wrong, the site is dead, or the link goes elsewhere, people call the next shop. I build simple websites for local businesses in Fairfield and Solano County, and I keep them working every month.</p>
           <p class="aim">Shop owners come looking for more calls and more walk-ins. That is the point of the work: a listing and a site that send people to your door, not away from it.</p>
-          <a class="btn" href="#contact">See if your site is losing you customers</a>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">See if your site is losing you customers</a>
+            <a class="btn btn-ghost" href="tel:+15107067108">Call 510-706-7108</a>
+          </div>
         </div>
-        <figure class="promo">
+        <figure class="promo shop-window">
           <video
             controls
             playsinline
@@ -53,11 +56,11 @@
             poster="video/promo-poster.jpg"
             width="1080"
             height="1920"
-            title="Meehan Web Co 28-second promo">
-            <source src="video/meehan-web-co-promo.mp4" type="video/mp4">
+            title="Meehan Web Co 71-second promo">
+            <source src="video/meehan-web-co-promo-voiceover-steady-pace.mp4" type="video/mp4">
             Your browser can’t play this video.
           </video>
-          <figcaption>A 28-second look at what I help local shops fix.</figcaption>
+          <figcaption>A 71-second look at what I help local shops fix.</figcaption>
         </figure>
       </div>
     </section>
@@ -142,6 +145,44 @@
           Real before-and-after examples coming soon. I don’t show made-up results.
           <span>The four problems below are the kind of problem I look for. They are examples, not client case studies.</span>
         </p>
+        <div class="switch-demo">
+          <div class="switch-stage" id="switch-stage" style="--pos: 50%">
+            <div class="listing listing-before" aria-hidden="true">
+              <div class="listing-search"><span class="listing-g">G</span> your shop near me</div>
+              <p class="listing-name">Your Shop</p>
+              <p class="listing-cat">Local shop · Fairfield, CA</p>
+              <p class="listing-status"><span class="status-closed">Closed</span> · Opens 9 AM tomorrow</p>
+              <div class="listing-btns">
+                <span class="lbtn lbtn-dead">Website</span>
+                <span class="lbtn lbtn-dead">Directions</span>
+              </div>
+            </div>
+            <div class="listing listing-after" aria-hidden="true">
+              <div class="listing-search"><span class="listing-g">G</span> your shop near me</div>
+              <p class="listing-name">Your Shop</p>
+              <p class="listing-cat">Local shop · Fairfield, CA</p>
+              <p class="listing-status"><span class="status-open">Open</span> · Closes 6 PM</p>
+              <div class="listing-btns">
+                <span class="lbtn lbtn-live">Website</span>
+                <span class="lbtn lbtn-live">Directions</span>
+                <span class="lbtn lbtn-call">Call</span>
+              </div>
+            </div>
+            <span class="switch-tag switch-tag-before" aria-hidden="true">Before</span>
+            <span class="switch-tag switch-tag-after" aria-hidden="true">After</span>
+            <input class="switch-range" id="switch-range" type="range" min="0" max="100" step="1" value="50"
+              aria-label="Light-switch divider. Move left to show more of the corrected listing, right to show more of the closed one."
+              aria-valuetext="Divider in the middle: half before, half after">
+            <div class="switch-divider" aria-hidden="true">
+              <span class="switch-plate"><span class="switch-lever"></span></span>
+            </div>
+          </div>
+          <div class="switch-notes">
+            <p><span>Before.</span> Google says you’re closed. Your door is open.</p>
+            <p><span>After.</span> Hours match your door. The website works. One tap to call.</p>
+          </div>
+          <p class="switch-caption">Drag to compare. Example, not a client result.</p>
+        </div>
         <ul class="problem-grid">
           <li class="problem">
             <div class="problem-icon" aria-hidden="true">
@@ -308,6 +349,7 @@
       <p>Fairfield, CA</p>
     </div>
   </footer>
+  </div>
 
   <script src="js/main.js"></script>
 </body>

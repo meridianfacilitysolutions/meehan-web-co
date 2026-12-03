@@ -939,6 +939,67 @@ h3 {
   }
 }
 
+
+/* Keep the differing before/after details on opposite sides so the divider
+   does not slice two different sentences into one line. */
+.listing-after .listing-status,
+.listing-after .listing-btns {
+  align-self: flex-end;
+  text-align: right;
+  justify-content: flex-end;
+}
+
+.switch-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem 1.2rem;
+  margin-top: 0.9rem;
+}
+
+.switch-notes p {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: rgb(170, 174, 166);
+}
+
+.switch-notes p:last-child {
+  text-align: right;
+  color: var(--gold-soft);
+}
+
+.switch-notes span {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 719px) {
+  .listing-btns {
+    max-width: 46%;
+  }
+  .listing-after .listing-btns {
+    margin-left: auto;
+  }
+  .lbtn {
+    padding: 0.28rem 0.65rem;
+    font-size: 0.8rem;
+    min-height: 2.1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .switch-notes {
+    grid-template-columns: 1fr;
+  }
+  .switch-notes p:last-child {
+    text-align: left;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -947,5 +1008,545 @@ h3 {
   * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ==========================================================
+   Night storefront layer (local draft, not live)
+   A shop at night with the lights on: big type, one gold line,
+   quiet motion. Everything below only adds to the base styles.
+   ========================================================== */
+
+body.night {
+  background-color: rgb(11, 21, 17);
+  background-image:
+    radial-gradient(ellipse 70% 48% at 78% 6%, rgba(222, 190, 110, 0.14), transparent 62%),
+    radial-gradient(ellipse 60% 40% at 10% 0%, rgba(30, 52, 42, 0.9), transparent 65%),
+    linear-gradient(180deg, rgb(16, 30, 24) 0%, rgb(11, 21, 17) 55%, rgb(9, 17, 14) 100%);
+  background-size: auto;
+}
+
+
+/* Keep the header out of the scroll so it cannot cover the Before and after title. */
+body.night {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body.night .site-header {
+  position: relative;
+  top: auto;
+  flex: 0 0 auto;
+  z-index: 100;
+}
+
+body.night .page-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+body.night section {
+  scroll-margin-top: 0.75rem;
+}
+
+.night .site-header {
+  /* Solid so scrolled content, including the Before and after title, cannot show through. */
+  background: rgb(11, 21, 17);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: rgba(52, 78, 62, 0.6);
+}
+
+/* Hero: big type, the one gold line is the underline under "customers away" */
+
+.night #hero {
+  position: relative;
+  padding-top: 3rem;
+  padding-bottom: 3.5rem;
+  overflow: hidden;
+}
+
+.night #hero::after {
+  /* light spilling from the shop window onto the sidewalk */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 120%;
+  height: 7rem;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 45% 100% at 62% 100%, rgba(222, 190, 110, 0.12), transparent 70%);
+  pointer-events: none;
+}
+
+.night .hero-title {
+  font-size: clamp(2.45rem, 10vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.6rem;
+  animation: ns-fade-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
+}
+
+.night .hero-title .accent {
+  color: var(--cream);
+}
+
+.underline-draw {
+  position: relative;
+  display: inline-block;
+}
+
+.underline-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.08em;
+  height: 0.09em;
+  min-height: 4px;
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 0 0 18px rgba(222, 190, 110, 0.45);
+  transform-origin: left center;
+  /* default state is fully drawn, so reduced motion still shows it */
+  transform: scaleX(1);
+  animation: ns-draw 1100ms cubic-bezier(0.65, 0, 0.35, 1) 900ms both;
+}
+
+@keyframes ns-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ns-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.night .subline {
+  color: var(--gold-soft);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.night .support {
+  font-size: 1.1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.night .btn-ghost {
+  border-color: rgba(244, 238, 224, 0.28);
+}
+
+/* The promo sits in a lit "shop window" */
+
+.shop-window {
+  position: relative;
+}
+
+.shop-window::before {
+  content: "";
+  position: absolute;
+  inset: -12% -18%;
+  background: radial-gradient(closest-side, rgba(222, 190, 110, 0.2), transparent 75%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.night .promo video {
+  border-color: rgba(201, 160, 74, 0.45);
+  box-shadow: 0 0 0 6px rgba(16, 30, 24, 0.9), 0 0 0 7px rgba(201, 160, 74, 0.25), 0 28px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Sections: quieter rules so the hero underline stays the one gold line */
+
+.night .gold-rule {
+  height: 2px;
+  width: 3rem;
+  opacity: 0.7;
+}
+
+.night h2 {
+  font-size: clamp(1.9rem, 7vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.night .service,
+.night .problem,
+.night .offer,
+.night .quote,
+.night .form-panel {
+  background: linear-gradient(180deg, rgba(30, 52, 42, 0.92), rgba(24, 42, 34, 0.92));
+  border-color: rgba(52, 78, 62, 0.75);
+}
+
+/* Service cards: hover lift (CSS only) + optional scroll reveal (JS adds classes) */
+
+.night .service {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease,
+    opacity 600ms ease, translate 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.night .service:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 160, 74, 0.55);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4), 0 0 24px rgba(222, 190, 110, 0.08);
+}
+
+.reveal-ready .service.reveal {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+.reveal-ready .service.reveal.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- Before and after: the gold light-switch divider ---------- */
+
+.switch-demo {
+  max-width: 44rem;
+  margin: 0 auto 1.8rem;
+}
+
+.switch-stage {
+  --pos: 50%;
+  position: relative;
+  min-height: 23rem;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  border: 1px solid rgba(52, 78, 62, 0.9);
+  background: rgb(9, 17, 14);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  touch-action: pan-y;
+}
+
+.listing {
+  position: absolute;
+  inset: 0;
+  padding: 3.1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.listing p {
+  margin: 0;
+}
+
+.listing-search {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.95rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  width: min(100%, 22rem);
+}
+
+.listing-g {
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.listing-name {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.listing-cat {
+  font-size: 0.95rem;
+}
+
+.listing-status {
+  margin-top: 0.55rem !important;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.listing-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.1rem;
+}
+
+.lbtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.4rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.listing-line {
+  margin-top: auto !important;
+  font-size: clamp(1.05rem, 3.4vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.25;
+  max-width: 26rem;
+}
+
+/* Before: lights off */
+.listing-before {
+  background:
+    radial-gradient(ellipse 60% 60% at 20% 30%, rgba(60, 70, 66, 0.25), transparent 70%),
+    rgb(14, 20, 18);
+  color: rgb(128, 136, 130);
+}
+
+.listing-before .listing-search {
+  background: rgb(24, 31, 28);
+  border: 1px solid rgb(38, 46, 42);
+}
+
+.listing-before .listing-name {
+  color: rgb(150, 156, 150);
+}
+
+.status-closed {
+  color: rgb(214, 104, 92);
+  font-weight: 800;
+}
+
+.lbtn-dead {
+  border: 1px dashed rgb(64, 72, 68);
+  color: rgb(98, 106, 100);
+  text-decoration: line-through;
+}
+
+.listing-before .listing-line {
+  color: rgb(170, 174, 166);
+}
+
+/* After: lights on. Clipped so only the part right of the divider shows. */
+.listing-after {
+  clip-path: inset(0 0 0 var(--pos));
+  background:
+    radial-gradient(ellipse 70% 80% at 80% 10%, rgba(222, 190, 110, 0.22), transparent 70%),
+    linear-gradient(160deg, rgb(30, 52, 42), rgb(20, 36, 29));
+  color: var(--cream);
+}
+
+.listing-after .listing-search {
+  background: rgba(244, 238, 224, 0.08);
+  border: 1px solid rgba(222, 190, 110, 0.35);
+}
+
+.listing-after .listing-g {
+  color: var(--gold-soft);
+}
+
+.listing-after .listing-cat {
+  color: var(--muted);
+}
+
+.status-open {
+  color: rgb(130, 214, 150);
+  font-weight: 800;
+}
+
+.lbtn-live {
+  border: 1px solid rgba(244, 238, 224, 0.4);
+  color: var(--cream);
+}
+
+.lbtn-call {
+  background: var(--gold);
+  color: var(--forest);
+  box-shadow: 0 6px 18px rgba(201, 160, 74, 0.3);
+}
+
+.listing-after .listing-line {
+  color: var(--gold-soft);
+}
+
+.switch-tag {
+  position: absolute;
+  top: 0.85rem;
+  z-index: 2;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.switch-tag-before {
+  left: 0.85rem;
+  background: rgba(0, 0, 0, 0.45);
+  color: rgb(150, 156, 150);
+}
+
+.switch-tag-after {
+  right: 0.85rem;
+  background: var(--gold);
+  color: var(--forest);
+}
+
+/* The divider itself: a gold line with a wall-switch plate */
+.switch-stage.is-start .switch-divider,
+.switch-stage.is-end .switch-divider,
+.switch-stage.is-start .switch-tag-before,
+.switch-stage.is-end .switch-tag-after {
+  opacity: 0;
+}
+
+.switch-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.switch-divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1.5px;
+  width: 3px;
+  background: var(--gold);
+  box-shadow: 0 0 16px rgba(222, 190, 110, 0.65);
+}
+
+.switch-plate {
+  position: absolute;
+  top: 84%;
+  left: 0;
+  width: 2.6rem;
+  height: 4rem;
+  transform: translate(-50%, -50%);
+  border-radius: 0.6rem;
+  background: linear-gradient(180deg, var(--cream), rgb(222, 214, 196));
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+}
+
+.switch-lever {
+  width: 0.9rem;
+  height: 1.9rem;
+  border-radius: 0.35rem;
+  background: var(--forest);
+  position: relative;
+}
+
+.switch-lever::after {
+  /* the lever's lit end flips up once the "after" side is the bigger half */
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  right: 0.15rem;
+  height: 0.75rem;
+  bottom: 0.15rem;
+  border-radius: 0.25rem;
+  background: var(--forest-line);
+}
+
+.switch-stage.is-lit .switch-lever::after {
+  top: 0.15rem;
+  bottom: auto;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(222, 190, 110, 0.8);
+}
+
+/* Native range input over the whole stage: mouse, touch, keyboard */
+.switch-range {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.switch-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 3rem;
+  height: 100%;
+  min-height: 23rem;
+  cursor: ew-resize;
+}
+
+.switch-range::-moz-range-thumb {
+  width: 3rem;
+  height: 23rem;
+  border: 0;
+  cursor: ew-resize;
+}
+
+.switch-range:focus-visible ~ .switch-divider .switch-plate {
+  outline: 3px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+
+.switch-caption {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (min-width: 720px) {
+  .switch-stage {
+    min-height: 23.5rem;
+  }
+
+  .listing {
+    padding: 3.3rem 2rem 1.6rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .night .hero-inner {
+    grid-template-columns: 1.3fr 0.7fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night .hero-title,
+  .underline-draw::after {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .night .service:hover {
+    transform: none;
+  }
+
+  .reveal-ready .service.reveal {
+    opacity: 1;
+    translate: none;
   }
 }

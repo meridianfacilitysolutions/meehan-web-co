@@ -148,38 +148,79 @@
         <div class="switch-demo">
           <div class="switch-stage" id="switch-stage" style="--pos: 50%">
             <div class="listing listing-before" aria-hidden="true">
+              <p class="gbp-kicker">Google Business Profile · Example</p>
               <div class="listing-search"><span class="listing-g">G</span> your shop near me</div>
               <p class="listing-name">Your Shop</p>
               <p class="listing-cat">Local shop · Fairfield, CA</p>
-              <p class="listing-status"><span class="status-closed">Closed</span> · Opens 9 AM tomorrow</p>
+              <div class="gbp-cover">
+                <span class="gbp-cover-label">No photos</span>
+              </div>
+              <div class="gbp-photos">
+                <div class="gbp-photo gbp-photo-empty"><span>None</span></div>
+                <div class="gbp-photo gbp-photo-empty"><span>None</span></div>
+                <div class="gbp-photo gbp-photo-empty"><span>None</span></div>
+                <div class="gbp-photo gbp-photo-empty"><span>None</span></div>
+              </div>
+              <div class="gbp-hours gbp-side">
+                <p class="gbp-label">Hours</p>
+                <p class="listing-status"><span class="status-closed">Closed</span> · Opens 9 AM tomorrow</p>
+                <p class="gbp-flag">Hours don’t match the door</p>
+              </div>
               <div class="listing-btns">
                 <span class="lbtn lbtn-dead">Website</span>
                 <span class="lbtn lbtn-dead">Directions</span>
+                <span class="lbtn lbtn-dead">Call</span>
+              </div>
+              <div class="gbp-reviews gbp-side">
+                <p class="gbp-label">Reviews</p>
+                <p class="gbp-stars">☆☆☆☆☆</p>
+                <p class="gbp-score">0 reviews</p>
+                <p class="gbp-review-line">No reviews on this profile.</p>
               </div>
             </div>
             <div class="listing listing-after" aria-hidden="true">
+              <p class="gbp-kicker">Google Business Profile · Example</p>
               <div class="listing-search"><span class="listing-g">G</span> your shop near me</div>
               <p class="listing-name">Your Shop</p>
               <p class="listing-cat">Local shop · Fairfield, CA</p>
-              <p class="listing-status"><span class="status-open">Open</span> · Closes 6 PM</p>
+              <div class="gbp-cover">
+                <span class="gbp-cover-label">Photos added</span>
+              </div>
+              <div class="gbp-photos">
+                <div class="gbp-photo gbp-photo-front"><span>Front</span></div>
+                <div class="gbp-photo gbp-photo-inside"><span>Inside</span></div>
+                <div class="gbp-photo gbp-photo-desk"><span>Desk</span></div>
+                <div class="gbp-photo gbp-photo-street"><span>Street</span></div>
+              </div>
+              <div class="gbp-hours gbp-side">
+                <p class="gbp-label">Hours</p>
+                <p class="listing-status"><span class="status-open">Open</span> · Closes 6 PM</p>
+                <p class="gbp-flag">Mon–Sat · 9 AM–6 PM</p>
+              </div>
               <div class="listing-btns">
                 <span class="lbtn lbtn-live">Website</span>
                 <span class="lbtn lbtn-live">Directions</span>
                 <span class="lbtn lbtn-call">Call</span>
               </div>
+              <div class="gbp-reviews gbp-side">
+                <p class="gbp-label">Reviews</p>
+                <p class="gbp-stars gbp-stars-on">★★★★★</p>
+                <p class="gbp-score">4.8 · 24 example reviews</p>
+                <p class="gbp-review-line">Sample only. Not a real customer.</p>
+              </div>
             </div>
             <span class="switch-tag switch-tag-before" aria-hidden="true">Before</span>
             <span class="switch-tag switch-tag-after" aria-hidden="true">After</span>
             <input class="switch-range" id="switch-range" type="range" min="0" max="100" step="1" value="50"
-              aria-label="Light-switch divider. Move left to show more of the corrected listing, right to show more of the closed one."
+              aria-label="Light-switch divider. Move left to show more of the finished profile, right to show more of the profile before cleanup."
               aria-valuetext="Divider in the middle: half before, half after">
             <div class="switch-divider" aria-hidden="true">
               <span class="switch-plate"><span class="switch-lever"></span></span>
             </div>
           </div>
           <div class="switch-notes">
-            <p><span>Before.</span> Google says you’re closed. Your door is open.</p>
-            <p><span>After.</span> Hours match your door. The website works. One tap to call.</p>
+            <p><span>Before.</span> Broken hours, no photos, and zero reviews.</p>
+            <p><span>After.</span> Complete profile, photos added, and reviews on the listing.</p>
           </div>
           <p class="switch-caption">Drag to compare. Example, not a client result.</p>
         </div>
@@ -300,44 +341,14 @@
         <h2 id="contact-title">Want me to look at your site?</h2>
         <hr class="gold-rule">
         <div class="contact-layout">
-          <div>
-            <dl class="contact-facts">
-              <dt>Call or text</dt>
-              <dd><a href="tel:+15107067108">510-706-7108</a></dd>
-              <dt>Email</dt>
-              <dd><span class="placeholder-value">[Meehan Web Co. email]</span></dd>
-              <dt>Service area</dt>
-              <dd>Fairfield, Suisun City, Vacaville, and nearby Solano County</dd>
-            </dl>
-          </div>
-          <div class="form-panel">
-            <h3>Request a call back</h3>
-            <p class="form-banner" id="form-banner">This form is not connected yet. Nothing you type here will be sent. Use the phone or email above once they are posted.</p>
-            <form id="contact-form" action="#" method="post" novalidate>
-              <div class="field">
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name">
-              </div>
-              <div class="field">
-                <label for="business">Business</label>
-                <input id="business" name="business" type="text" autocomplete="organization" placeholder="Business name">
-              </div>
-              <div class="field">
-                <label for="phone">Phone</label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone">
-              </div>
-              <div class="field">
-                <label for="website">Website</label>
-                <input id="website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="Your current site, if you have one">
-              </div>
-              <div class="switch-row">
-                <input id="callback" name="callback" type="checkbox">
-                <label for="callback">Call me back</label>
-              </div>
-              <button class="btn" type="submit">Request a call back</button>
-              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            </form>
-          </div>
+          <dl class="contact-facts">
+            <dt>Call or text</dt>
+            <dd><a href="tel:+15107067108">510-706-7108</a></dd>
+            <dt>Email</dt>
+            <dd><span class="placeholder-value">[Meehan Web Co. email]</span></dd>
+            <dt>Service area</dt>
+            <dd>Fairfield, Suisun City, Vacaville, and nearby Solano County</dd>
+          </dl>
         </div>
       </div>
     </section>

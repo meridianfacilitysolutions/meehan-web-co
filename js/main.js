@@ -1,8 +1,6 @@
 (function () {
   var nav = document.getElementById("site-nav");
   var toggle = document.querySelector(".nav-toggle");
-  var form = document.getElementById("contact-form");
-  var statusEl = document.getElementById("form-status");
 
   function setNav(open) {
     if (!nav || !toggle) return;
@@ -24,23 +22,13 @@
     });
   }
 
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      if (!statusEl) return;
-      statusEl.textContent =
-        "Nothing was sent. This form is not connected yet. Please use the phone or email above once they are posted.";
-      statusEl.classList.add("is-visible");
-    });
-  }
   // Before-and-after light-switch divider. Moves only when the visitor moves it.
   var stage = document.getElementById("switch-stage");
   var range = document.getElementById("switch-range");
 
   // Near either edge, snap fully to that edge so a thin leftover strip
-  // cannot slice through "Your Shop" or the After label.
-  // Left zone runs through the end of "Your Shop" on a phone (about 36% across).
-  // Right zone starts before the After label on a phone (label begins about 78% across).
+  // cannot slice through the centered shop name or the corner labels.
+  // The right zone starts before the After label (it begins about 78% across).
   var EDGE_LEFT = 37;
   var EDGE_RIGHT = 24;
 
@@ -62,9 +50,9 @@
     range.setAttribute(
       "aria-valuetext",
       visual === 0
-        ? "Showing the corrected listing"
+        ? "Showing the finished profile"
         : visual === 100
-          ? "Showing the closed listing"
+          ? "Showing the profile before cleanup"
           : visual === 50
             ? "Divider in the middle: half before, half after"
             : visual + "% before, " + after + "% after"

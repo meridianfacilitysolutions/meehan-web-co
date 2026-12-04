@@ -899,7 +899,6 @@ h3 {
   }
 
   .hero-inner {
-    grid-template-columns: 1.15fr 0.75fr;
     align-items: center;
     gap: 3.25rem;
   }
@@ -1800,12 +1799,6 @@ body.night section {
   .gbp-photo span {
     font-size: 0.56rem;
     letter-spacing: 0.04em;
-  }
-}
-
-@media (min-width: 900px) {
-  .night .hero-inner {
-    grid-template-columns: 1.3fr 0.7fr;
   }
 }
 

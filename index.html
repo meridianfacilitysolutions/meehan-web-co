@@ -6,7 +6,44 @@
   <meta name="theme-color" content="rgb(16, 30, 24)">
   <title>Meehan Web Co — Websites for local shops in Fairfield, CA</title>
   <meta name="description" content="Simeon Meehan builds simple websites for local businesses in Fairfield and Solano County, and keeps Google listings and sites working every month.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://meehanwebco.com/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Meehan Web Co">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://meehanwebco.com/">
+  <meta property="og:title" content="Meehan Web Co — Websites for local shops in Fairfield, CA">
+  <meta property="og:description" content="Simeon Meehan builds simple websites for local businesses in Fairfield and Solano County, and keeps Google listings and sites working every month.">
+  <meta property="og:image" content="https://meehanwebco.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Meehan Web Co. Websites for local shops in Fairfield, CA.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meehan Web Co — Websites for local shops in Fairfield, CA">
+  <meta name="twitter:description" content="Simeon Meehan builds simple websites for local businesses in Fairfield and Solano County, and keeps Google listings and sites working every month.">
+  <meta name="twitter:image" content="https://meehanwebco.com/og-image.png">
+  <meta name="twitter:image:alt" content="Meehan Web Co. Websites for local shops in Fairfield, CA.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "name": "Meehan Web Co",
+    "url": "https://meehanwebco.com/",
+    "image": "https://meehanwebco.com/og-image.png",
+    "telephone": "+1-510-706-7108",
+    "email": "info@meehanwebco.com",
+    "description": "Simeon Meehan builds simple websites for local businesses in Fairfield and Solano County, and keeps Google listings and sites working every month.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Fairfield",
+      "addressRegion": "CA",
+      "addressCountry": "US"
+    },
+    "areaServed": "Fairfield, Suisun City, Vacaville, and nearby Solano County"
+  }
+  </script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="night">
@@ -27,7 +64,7 @@
         <li><a href="#services">Services</a></li>
         <li><a href="#examples">Examples</a></li>
         <li><a href="#offer">Starting offer</a></li>
-        <li><a href="#testimonials">Reviews</a></li>
+        <!-- Reviews link returns with the reviews section, once there are real local-owner reviews. -->
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -61,7 +98,7 @@
             <span class="photo-monogram" aria-hidden="true">SM</span>
             <p>
               <strong>Simeon Meehan</strong>
-              Photo coming soon
+              <span class="photo-note">Photo coming soon</span>
             </p>
           </div>
           <div class="about-copy">
@@ -134,6 +171,7 @@
         <div class="switch-demo">
           <div class="switch-stage" id="switch-stage" style="--pos: 50%">
             <div class="listing listing-before" aria-hidden="true">
+              <span class="switch-tag switch-tag-before">Before</span>
               <p class="gbp-kicker">Google Business Profile · Example</p>
               <div class="listing-search"><span class="listing-g">G</span> your shop near me</div>
               <p class="listing-name">Your Shop</p>
@@ -165,6 +203,7 @@
               </div>
             </div>
             <div class="listing listing-after" aria-hidden="true">
+              <span class="switch-tag switch-tag-after">After</span>
               <p class="gbp-kicker">Google Business Profile · Example</p>
               <div class="listing-search"><span class="listing-g">G</span> your shop near me</div>
               <p class="listing-name">Your Shop</p>
@@ -195,8 +234,6 @@
                 <p class="gbp-review-line">Sample only. Not a real customer.</p>
               </div>
             </div>
-            <span class="switch-tag switch-tag-before" aria-hidden="true">Before</span>
-            <span class="switch-tag switch-tag-after" aria-hidden="true">After</span>
             <input class="switch-range" id="switch-range" type="range" min="0" max="100" step="1" value="50"
               aria-label="Light-switch divider. Move left to show more of the finished profile, right to show more of the profile before cleanup."
               aria-valuetext="Divider in the middle: half before, half after">
@@ -208,7 +245,7 @@
             <p><span>Before.</span> Broken hours, no photos, and zero reviews.</p>
             <p><span>After.</span> Complete profile, photos added, and reviews on the listing.</p>
           </div>
-          <p class="switch-caption">Drag to compare. Example, not a client result.</p>
+          <p class="switch-caption"><span class="switch-drag-hint">Drag to compare. </span>Example, not a client result.</p>
         </div>
         <ul class="problem-grid">
           <li class="problem">
@@ -283,43 +320,10 @@
       </div>
     </section>
 
-    <section id="testimonials" aria-labelledby="testimonials-title">
-      <div class="wrap">
-        <p class="kicker">Reviews</p>
-        <h2 id="testimonials-title">What local owners are saying</h2>
-        <hr class="gold-rule">
-        <p class="section-note">I’m just getting started with local shops. Your review could be the first.</p>
-        <ul class="quote-grid">
-          <li class="quote">
-            <div class="quote-mark" aria-hidden="true">“</div>
-            <p class="quote-body">Review coming soon.</p>
-            <div class="quote-meta">
-              <span>Name</span>
-              <span>Business type</span>
-              <span>Town</span>
-            </div>
-          </li>
-          <li class="quote">
-            <div class="quote-mark" aria-hidden="true">“</div>
-            <p class="quote-body">Review coming soon.</p>
-            <div class="quote-meta">
-              <span>Name</span>
-              <span>Business type</span>
-              <span>Town</span>
-            </div>
-          </li>
-          <li class="quote">
-            <div class="quote-mark" aria-hidden="true">“</div>
-            <p class="quote-body">Review coming soon.</p>
-            <div class="quote-meta">
-              <span>Name</span>
-              <span>Business type</span>
-              <span>Town</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
+    <!--
+      Reviews section is hidden until there are real comments from local owners.
+      Bring it back as #testimonials only with a real name, business, town, and quote.
+    -->
 
     <section id="contact" aria-labelledby="contact-title">
       <div class="wrap">
@@ -327,6 +331,13 @@
         <h2 id="contact-title">Want me to look at your site?</h2>
         <hr class="gold-rule">
         <div class="contact-layout">
+          <div class="contact-request">
+            <p class="section-note">Email the website or Google listing you want checked, or call.</p>
+            <div class="hero-actions">
+              <a class="btn" href="mailto:info@meehanwebco.com?subject=Site%20check%20request&amp;body=Hi%20Simeon%2C%0D%0A%0D%0AI%20would%20like%20you%20to%20look%20at%20my%20site.%0D%0A%0D%0ABusiness%20name%3A%20%0D%0AWebsite%20or%20Google%20listing%3A%20%0D%0APhone%3A%20%0D%0A">Request a site check</a>
+              <a class="btn btn-ghost" href="tel:+15107067108">Call 510-706-7108</a>
+            </div>
+          </div>
           <dl class="contact-facts">
             <dt>Call or text</dt>
             <dd><a href="tel:+15107067108">510-706-7108</a></dd>

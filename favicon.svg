@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Meehan Web Co">
-  <rect width="64" height="64" rx="12" fill="rgb(16,30,24)"/>
-  <rect x="2.5" y="2.5" width="59" height="59" rx="10.5" fill="none" stroke="rgb(201,160,74)" stroke-width="2"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Barlow, Arial, sans-serif" font-weight="800" font-size="26" fill="rgb(244,238,224)">MW</text>
+  <defs><clipPath id="r"><rect width="64" height="64" rx="13"/></clipPath></defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="#13283c"/>
+    <rect y="57.5" width="64" height="6.5" fill="#f2b705"/>
+  </g>
+  <text x="32" y="45" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="42" fill="#f2b705">M</text>
 </svg>

@@ -19,12 +19,12 @@
 <meta property="og:image" content="https://meehanwebco.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Meehan Web Co. Websites and Google Business Profile help for local shops in Fairfield, CA.">
+<meta property="og:image:alt" content="Meehan Web Co. A website that gets your phone ringing. 510-706-7108.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Web Design &amp; Google Business Profile Help in Fairfield, CA | Meehan Web Co">
 <meta name="twitter:description" content="Meehan Web Co builds fast, mobile-friendly websites and fixes Google Business Profiles for local shops in Fairfield, CA. Ask for a free Google Business Profile audit.">
 <meta name="twitter:image" content="https://meehanwebco.com/og-image.png">
-<meta name="twitter:image:alt" content="Meehan Web Co. Websites and Google Business Profile help for local shops in Fairfield, CA.">
+<meta name="twitter:image:alt" content="Meehan Web Co. A website that gets your phone ringing. 510-706-7108.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,700..900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -142,6 +142,57 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
 @media (max-width:520px){.about .wrap{grid-template-columns:1fr}}
 @media (max-width:520px){header .logo{font-size:1.1rem}header .num{display:none}header .btn{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* v2: hero phone example */
+.hero .hero-grid{display:grid;gap:40px;align-items:center}
+@media (min-width:1021px){
+  .hero .hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+}
+.hero-copy{min-width:0}
+.phone-mock{display:none;margin:0;justify-self:center;text-align:center}
+@media (min-width:1021px){.phone-mock{display:block}}
+.phone{position:relative;width:270px;padding:12px;border-radius:40px;background:#0a131c;border:2px solid #3a5068;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:78px;height:18px;border-radius:10px;background:#0a131c;z-index:2}
+.phone-screen{background:#f6f7f5;color:#1b2733;border-radius:30px;overflow:hidden;text-align:left;min-height:500px;display:flex;flex-direction:column}
+.ps-top{background:#13283c;color:#f6f7f5;padding:48px 18px 22px}
+.ps-name{font:800 1.6rem/1.05 Archivo,system-ui,sans-serif;font-stretch:85%}
+.ps-sub{margin-top:6px;font-size:.95rem;color:#c3cdd7}
+.ps-call{display:block;margin:16px 0 0;background:#f2b705;color:#13283c;text-align:center;border-radius:6px;padding:12px 10px;font:800 1.1rem Archivo,system-ui,sans-serif}
+.ps-body{padding:18px;display:grid;gap:12px}
+.ps-block{background:#fff;border:1px solid #d5dae0;border-left:5px solid #f2b705;border-radius:4px;padding:12px 14px}
+.ps-block b{display:block;font:800 1.05rem Archivo,system-ui,sans-serif;margin-bottom:2px}
+.ps-block span{display:block;color:#4d5b68;font-size:.95rem}
+.ps-lines{display:grid;gap:8px;padding:0 18px}
+.ps-lines i{display:block;height:10px;border-radius:5px;background:#d5dae0}
+.ps-lines i:nth-child(2){width:80%}
+.ps-lines i:nth-child(3){width:60%}
+.phone-mock figcaption{margin-top:10px;font-size:.85rem;color:#c3cdd7;letter-spacing:.04em;text-transform:uppercase}
+
+/* v2: about photo slot */
+.avatar-slot{position:relative;width:128px;height:128px;border-radius:50%;overflow:hidden;border:4px solid var(--sun);background:var(--hero-bg);flex:none}
+.avatar-slot .avatar{position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:0}
+.avatar-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.avatar-slot img.is-missing{display:none}
+
+/* v2: pricing */
+.pricing{background:var(--card);border-block:1px solid var(--line)}
+.price{display:flex;flex-direction:column;align-items:flex-start}
+.price .amount{font:900 2rem/1.1 Archivo,system-ui,sans-serif;color:var(--text);margin:4px 0 10px}
+.price .amount .ph{background:var(--sun);color:var(--on-sun);padding:0 8px;border-radius:4px}
+.price p{margin:0 0 20px}
+.price .btn{margin-top:auto}
+
+/* v2: contact form */
+.contact .contact-grid{display:grid;gap:40px}
+@media (min-width:860px){.contact .contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}}
+.contact-form{background:var(--card);color:var(--text);border-radius:8px;border-top:6px solid var(--sun);padding:24px;display:grid;gap:16px}
+.contact-form h3{font-size:1.45rem}
+.contact-form .field{display:grid;gap:6px}
+.contact-form label{font-weight:600}
+.contact-form input,.contact-form textarea{width:100%;font:400 1.0625rem/1.4 "Source Sans 3",system-ui,sans-serif;color:#1b2733;background:#fff;border:2px solid #7a8794;border-radius:6px;padding:12px 14px;min-height:52px}
+.contact-form textarea{min-height:120px;resize:vertical}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#13283c;outline:3px solid var(--sun);outline-offset:2px}
+.contact-form .btn{border:0;cursor:pointer;justify-self:start}
+.contact-form .form-note{margin:0;font-size:.95rem;color:#4d5b68}
 </style>
 </head>
 <body>
@@ -150,6 +201,7 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
     <a class="logo" href="#top">Meehan <span>Web Co</span></a>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
       <a href="#about">About</a>
       <a href="#audit">Free Audit</a>
       <a href="#before-after">Before &amp; After</a>
@@ -165,7 +217,8 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
 
 <main id="top">
   <div class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+    <div class="hero-copy">
       <h1>A website that gets your phone ringing.</h1>
       <p>Fast, mobile-friendly sites and Google Business Profile help for local shops in Fairfield, CA.</p>
       <div class="row">
@@ -173,6 +226,24 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
         <a class="btn ghost" href="#audit">Get a free Google audit</a>
       </div>
       <p class="note">Plumbers, auto shops, barbers, salons and contractors.</p>
+    </div>
+    <figure class="phone-mock" aria-label="Example of a small-business website on a phone">
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="ps-top">
+            <div class="ps-name">Your Shop</div>
+            <div class="ps-sub">Local shop, Fairfield, CA</div>
+            <span class="ps-call">Call Now</span>
+          </div>
+          <div class="ps-body">
+            <div class="ps-block"><b>Hours</b><span>Mon to Fri, 9 AM to 5 PM</span><span>Sat, 9 AM to 1 PM</span></div>
+            <div class="ps-block"><b>Services</b><span>What your shop does, in plain words.</span></div>
+          </div>
+          <div class="ps-lines"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <figcaption>Example</figcaption>
+    </figure>
     </div>
   </div>
 
@@ -188,9 +259,41 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
     </div>
   </section>
 
+  <section id="pricing" class="pricing">
+    <div class="wrap">
+      <h2>Pricing</h2>
+      <!-- [PRICE] placeholders: replace each [PRICE] below with the real price before publishing. -->
+      <p class="lead">Call for pricing. I’ll tell you honestly what your shop needs.</p>
+      <div class="grid">
+        <div class="card price">
+          <h3>Website</h3>
+          <p class="amount">from <span class="ph">[PRICE]</span></p>
+          <p>A clean, fast site with your services, hours, service area and a call button that is always one tap away.</p>
+          <a class="btn" href="tel:+15107067108">Call 510-706-7108</a>
+        </div>
+        <div class="card price">
+          <h3>Google Business Profile</h3>
+          <p class="amount">from <span class="ph">[PRICE]</span></p>
+          <p>Correct categories, hours, photos and replies, so your listing matches your site and brings in calls.</p>
+          <a class="btn" href="tel:+15107067108">Call 510-706-7108</a>
+        </div>
+        <div class="card price">
+          <h3>Monthly care</h3>
+          <p class="amount"><span class="ph">[PRICE]</span>/mo</p>
+          <p>I keep your site and listing up to date every month, so you can stay on the job.</p>
+          <a class="btn" href="tel:+15107067108">Call 510-706-7108</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="about" class="about">
     <div class="wrap">
-      <div class="avatar" role="img" aria-label="Photo of Simeon coming soon">SM</div>
+      <!-- [PHOTO] drop images/simeon.jpg (square, ~600x600) -->
+      <div class="avatar-slot">
+        <div class="avatar" role="img" aria-label="Photo of Simeon coming soon">SM</div>
+        <img src="images/simeon.jpg" width="600" height="600" loading="lazy" alt="Simeon Meehan, owner of Meehan Web Co" onerror="this.classList.add('is-missing')">
+      </div>
       <div>
         <h2>About</h2>
         <p>Hi, I’m Simeon Meehan. I live and work in Fairfield, CA, and I help nearby shop owners get a website that actually works. No long contracts to start, and no tech talk. You tell me what you do, and I take care of the rest. Ask for Simeon.</p>
@@ -259,7 +362,8 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
   </section>
 
   <section id="contact" class="contact">
-    <div class="wrap">
+    <div class="wrap contact-grid">
+    <div class="contact-info">
       <h2>Talk to Simeon</h2>
       <p class="lead">Call or email. I’ll tell you honestly what your shop needs and what it doesn’t.</p>
       <a class="big" href="tel:+15107067108">510-706-7108</a>
@@ -269,6 +373,26 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
         <dt>Hours</dt><dd>Mon to Fri, 8 AM to 6 PM. Sat by appointment. Calls and texts answered within one business day.</dd>
         <dt>Serving</dt><dd>Fairfield, Suisun City, Vacaville, and nearby Solano County</dd>
       </dl>
+    </div>
+      <!-- [FORM_ENDPOINT] Replace action="[FORM_ENDPOINT]" with a form service URL (e.g. Formspree) to receive messages directly.
+           Until then, Send opens the visitor's email app with the fields filled in, addressed to info@meehanwebco.com. -->
+      <form class="contact-form" id="contact-form" action="[FORM_ENDPOINT]" method="post" aria-labelledby="form-title">
+        <h3 id="form-title">Send a message</h3>
+        <div class="field">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="cf-phone">Phone</label>
+          <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="field">
+          <label for="cf-need">What do you need?</label>
+          <textarea id="cf-need" name="need" rows="4" required></textarea>
+        </div>
+        <button class="btn" type="submit">Send</button>
+        <p class="form-note">Or call <a href="tel:+15107067108">510-706-7108</a>.</p>
+      </form>
     </div>
   </section>
 </main>
@@ -285,6 +409,21 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
   n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
   window.addEventListener('resize',function(){if(window.innerWidth>1020)set(false);});
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('contact-form');
+  if(!f)return;
+  f.addEventListener('submit',function(e){
+    var a=(f.getAttribute('action')||'').trim();
+    if(a && a!=='[FORM_ENDPOINT]' && a.charAt(0)!=='[')return; // real endpoint: submit normally
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return;}
+    var name=f.elements.name.value.trim(),phone=f.elements.phone.value.trim(),need=f.elements.need.value.trim();
+    var body='Name: '+name+'\r\nPhone: '+phone+'\r\n\r\nWhat I need:\r\n'+need;
+    window.location.href='mailto:info@meehanwebco.com?subject='+encodeURIComponent('Website inquiry from '+name)+'&body='+encodeURIComponent(body);
+  });
 })();
 </script>
 </body>

@@ -179,6 +179,9 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
 .price .amount{font:900 2rem/1.1 Archivo,system-ui,sans-serif;color:var(--text);margin:4px 0 10px;padding-bottom:8px;border-bottom:3px solid var(--sun);align-self:stretch}
 .price p{margin:0 0 20px}
 .price .btn{margin-top:auto}
+/* pricing: 2x2 on desktop, 1 column on mobile */
+.pricing-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* v2: contact form */
 .contact .contact-grid{display:grid;gap:40px}
@@ -262,7 +265,7 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
     <div class="wrap">
       <h2>Pricing</h2>
       <p class="lead">Straightforward starting prices. Call and I'll give you an exact quote after looking at your shop.</p>
-      <div class="grid">
+      <div class="pricing-grid">
         <div class="card price">
           <h3>Website</h3>
           <p class="amount">from $750</p>
@@ -273,6 +276,12 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
           <h3>Google Business Profile</h3>
           <p class="amount">from $350</p>
           <p>One-time cleanup of your categories, hours, photos, and links so your shop shows up right on Google Maps.</p>
+          <a class="btn" href="tel:+15107067108">Call 510-706-7108</a>
+        </div>
+        <div class="card price">
+          <h3>Basic Care</h3>
+          <p class="amount">from $199/mo</p>
+          <p>Hosting, small website edits, and basic Google Business Profile upkeep to keep your info accurate.</p>
           <a class="btn" href="tel:+15107067108">Call 510-706-7108</a>
         </div>
         <div class="card price">

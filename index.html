@@ -188,18 +188,14 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
 .pricing-foot p{margin:0 auto;max-width:36em;color:var(--muted);font-size:1rem;line-height:1.5;overflow-wrap:break-word}
 .pricing-foot p+p{margin-top:8px}
 
-/* v2: contact form */
-.contact .contact-grid{display:grid;gap:40px}
-@media (min-width:860px){.contact .contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}}
-.contact-form{background:var(--card);color:var(--text);border-radius:8px;border-top:6px solid var(--sun);padding:24px;display:grid;gap:16px}
-.contact-form h3{font-size:1.45rem}
-.contact-form .field{display:grid;gap:6px}
-.contact-form label{font-weight:600}
-.contact-form input,.contact-form textarea{width:100%;font:400 1.0625rem/1.4 "Source Sans 3",system-ui,sans-serif;color:#1b2733;background:#fff;border:2px solid #7a8794;border-radius:6px;padding:12px 14px;min-height:52px}
-.contact-form textarea{min-height:120px;resize:vertical}
-.contact-form input:focus,.contact-form textarea:focus{border-color:#13283c;outline:3px solid var(--sun);outline-offset:2px}
-.contact-form .btn{border:0;cursor:pointer;justify-self:start}
-.contact-form .form-note{margin:0;font-size:.95rem;color:#4d5b68}
+/* v2: contact actions (replaces the unused message form) */
+.contact .contact-grid{display:grid;gap:36px}
+.contact-actions{display:grid;gap:12px}
+.contact-actions .btn{width:100%;min-width:0;min-height:48px;padding:12px 16px;font-size:1.125rem;line-height:1.2;text-align:center;color:var(--on-sun);white-space:normal;overflow-wrap:break-word}
+@media (min-width:860px){
+  .contact-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .contact-actions .btn{min-height:52px}
+}
 </style>
 </head>
 <body>
@@ -395,25 +391,11 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
         <dt>Serving</dt><dd>Fairfield, Suisun City, Vacaville, and nearby Solano County</dd>
       </dl>
     </div>
-      <!-- [FORM_ENDPOINT] Replace action="[FORM_ENDPOINT]" with a form service URL (e.g. Formspree) to receive messages directly.
-           Until then, Send opens the visitor's email app with the fields filled in, addressed to info@meehanwebco.com. -->
-      <form class="contact-form" id="contact-form" action="[FORM_ENDPOINT]" method="post" aria-labelledby="form-title">
-        <h3 id="form-title">Send a message</h3>
-        <div class="field">
-          <label for="cf-name">Name</label>
-          <input id="cf-name" name="name" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="cf-phone">Phone</label>
-          <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
-        </div>
-        <div class="field">
-          <label for="cf-need">What do you need?</label>
-          <textarea id="cf-need" name="need" rows="4" required></textarea>
-        </div>
-        <button class="btn" type="submit">Send</button>
-        <p class="form-note">Or call <a href="tel:+15107067108">510-706-7108</a>.</p>
-      </form>
+      <div class="contact-actions">
+        <a class="btn" href="tel:+15107067108">Call 510-706-7108</a>
+        <a class="btn" href="sms:+15107067108">Text me</a>
+        <a class="btn" href="mailto:info@meehanwebco.com">Email info@meehanwebco.com</a>
+      </div>
     </div>
   </section>
 </main>
@@ -430,21 +412,6 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
   n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
   window.addEventListener('resize',function(){if(window.innerWidth>1020)set(false);});
-})();
-</script>
-<script>
-(function(){
-  var f=document.getElementById('contact-form');
-  if(!f)return;
-  f.addEventListener('submit',function(e){
-    var a=(f.getAttribute('action')||'').trim();
-    if(a && a!=='[FORM_ENDPOINT]' && a.charAt(0)!=='[')return; // real endpoint: submit normally
-    e.preventDefault();
-    if(!f.checkValidity()){f.reportValidity();return;}
-    var name=f.elements.name.value.trim(),phone=f.elements.phone.value.trim(),need=f.elements.need.value.trim();
-    var body='Name: '+name+'\r\nPhone: '+phone+'\r\n\r\nWhat I need:\r\n'+need;
-    window.location.href='mailto:info@meehanwebco.com?subject='+encodeURIComponent('Website inquiry from '+name)+'&body='+encodeURIComponent(body);
-  });
 })();
 </script>
 </body>

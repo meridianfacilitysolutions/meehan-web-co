@@ -64,8 +64,9 @@ a{color:var(--link)}
 
 header{background:var(--hero-bg);color:var(--hero-text);position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
-.logo{font:900 1.25rem Archivo,system-ui,sans-serif;color:inherit;text-decoration:none;letter-spacing:-.01em}
-.logo span{color:var(--sun)}
+.logo{display:inline-flex;align-items:center;flex:none;line-height:0;color:inherit;text-decoration:none}
+.logo picture{display:block;line-height:0}
+.logo img{display:block;height:72px;width:auto;max-width:none}
 header .btn{min-height:44px;padding:0 18px;font-size:1rem}
 .nav{display:flex;gap:2px;margin-left:auto;margin-right:16px}
 .nav a{color:inherit;text-decoration:none;font-weight:600;font-size:.97rem;padding:10px 8px;border-radius:6px}
@@ -140,7 +141,8 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
 .probs li{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--sun);border-radius:4px;padding:16px 18px;color:var(--muted)}
 .probs b{display:block;font:800 1.15rem Archivo,system-ui,sans-serif;color:var(--text);margin-bottom:2px}
 @media (max-width:520px){.about .wrap{grid-template-columns:1fr}}
-@media (max-width:520px){header .logo{font-size:1.1rem}header .num{display:none}header .btn{padding:0 16px}}
+@media (max-width:600px){.logo img{height:56px}}
+@media (max-width:520px){header .num{display:none}header .btn{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* v2: hero phone example */
 .hero .hero-grid{display:grid;gap:40px;align-items:center}
@@ -200,7 +202,7 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
 <body>
 <header>
   <div class="wrap">
-    <a class="logo" href="#top">Meehan <span>Web Co</span></a>
+    <a class="logo" href="#top"><picture><source type="image/webp" srcset="/logo-stacked-120h.webp 1x, /logo-stacked-240h.webp 2x"><img src="/logo-stacked-120h.png" srcset="/logo-stacked-120h.png 1x, /logo-stacked-240h.png 2x" width="177" height="120" alt="Meehan Web Co" decoding="async"></picture></a>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
@@ -211,7 +213,7 @@ footer{padding:22px 0 30px;font-size:.9rem;color:var(--muted)}
       <a href="#contact">Contact</a>
     </nav>
     <div class="actions">
-      <a class="btn" href="tel:+15107067108">Call<span class="num"> 510-706-7108</span></a>
+      <a class="btn" href="tel:+15107067108">Call<span class="num">&nbsp;510-706-7108</span></a>
       <button class="burger" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
